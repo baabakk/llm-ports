@@ -8,16 +8,16 @@ Each codemod is conservative: it rewrites only patterns where the fix is unambig
 
 ```bash
 # Preview the diff (dry-run is the default):
-npx @llm-ports/migrate@alpha alpha-19-to-alpha-20
+npx @llm-ports/migrate alpha-19-to-alpha-20
 
 # Apply the rewrites in place:
-npx @llm-ports/migrate@alpha alpha-19-to-alpha-20 --write
+npx @llm-ports/migrate alpha-19-to-alpha-20 --write
 
 # Scan a specific directory (default: current working directory):
-npx @llm-ports/migrate@alpha alpha-19-to-alpha-20 ./apps/web --write
+npx @llm-ports/migrate alpha-19-to-alpha-20 ./apps/web --write
 
 # List all available migrations:
-npx @llm-ports/migrate@alpha --list
+npx @llm-ports/migrate --list
 ```
 
 ## Available migrations

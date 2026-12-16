@@ -58,7 +58,7 @@ Every `@llm-ports/adapter-*` package points **outward**, from the port to a prov
 
 ## Requirements
 
-`@livekit/agents` >= 1.6, and a `@llm-ports/core` >= 0.1.0-alpha.32 registry whose task chain uses an adapter implementing the optional `streamChat` method. `@llm-ports/adapter-openai` does, which also covers OpenAI-compatible endpoints via `baseURL`.
+`@livekit/agents` >= 1.6, and a `@llm-ports/core` >= 1.0.0 registry whose task chain uses an adapter implementing the optional `streamChat` method. `@llm-ports/adapter-openai` does, which also covers OpenAI-compatible endpoints via `baseURL`.
 
 ## License
 

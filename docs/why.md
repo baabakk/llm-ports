@@ -34,7 +34,7 @@ Nothing above that, nothing below it.
 
 **v0.1 also extends that pattern with features the 2026 ecosystem requires** even though BEPA hasn't adopted them yet: multimodal content blocks, USD-denominated cost gating, split EmbeddingsPort, streamStructured. BEPA will absorb these back over time.
 
-The track record above is for the extracted core, not the extensions. Credibility cuts both ways: overclaiming "all of v0.1 is production-tested" is wrong; underclaiming undersells the part that genuinely is. The above is the precise truth — the BEPA-extracted core has the runtime; the 2026-only additions (multimodal, USD gating, split EmbeddingsPort, streamStructured) ship in `0.1.0-alpha.*` as the test bake before they earn the same claim.
+The track record above is for the extracted core, not the extensions. Credibility cuts both ways: overclaiming "all of v0.1 is production-tested" is wrong; underclaiming undersells the part that genuinely is. The above is the precise truth. The BEPA-extracted core has the runtime, and the 2026-only additions (multimodal, USD gating, split EmbeddingsPort, streamStructured) went through the prerelease line as their test bake and ship in `1.0.0`. Settling at version 1 is a promise that the surface will not move without a major, which is not the same as a claim that every corner of it has the same production mileage as the extracted core. It does not.
 
 For the per-surface picture — what's stable, what's still being hardened, what ships in v0.2 — see the [v0.1 status page](/v0-1-status). It's the canonical inventory.
 

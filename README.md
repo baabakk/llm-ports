@@ -13,11 +13,13 @@ Multi-provider routing • fallback chains • USD cost gating • capability fa
 ![Status](https://img.shields.io/badge/status-pre--release-orange)
 ![TypeScript](https://img.shields.io/badge/TypeScript-first-blue)
 
-> **📣 Current release: `0.1.0-alpha.35`.** **Contract corrections, the missing chat method, and the close of the observability work.** A streamed call through an OpenAI-compatible provider reports its tokens again, so spend totals and budget gates stop under-counting for Together AI, Cerebras and their kind. A conversation whose system messages are not adjacent folds and warns where two adapters used to throw. New: `generateChat`, which returns one assistant turn with its tool calls surfaced and not executed; structured output from a JSON Schema as well as from Zod; dollar cost on OpenTelemetry spans, absent rather than zero when no price is known; a once-per-call `onComplete` hook; a bounded record of recent retries; sink composition; and an unexplained provider 400 learned once instead of rediscovered on every call. **TS-BREAKING**: `GenerateStructuredOptions.schema` is optional, which is a compile-time break for code that reads the field rather than sets it. See [the migration page](./docs/migration/alpha-34-to-alpha-35.md).
+> **📣 `1.0.0` is out.** The surface is settled: from here a breaking change takes a major version and your dependency range refuses it automatically. Take `^1.0.0`.
 >
-> **Previous release: `0.1.0-alpha.33`.** **Failover that actually fires, and documents that route.** Three fixes to the same promise. `streamText` and `streamStructured` could never fall back on any released version, because an async generator runs no body until first iteration, so the chain walker saw a healthy open for a dead provider; they now prime inside the walker. `AttemptTimeoutError` makes a blown `perAttemptTimeoutMs` walk the chain instead of surfacing, which was alpha.28's announced highest-leverage item and was never built; a cancellation you requested is never reclassified as a timeout. And `DocumentBlock` lets a PDF travel through the port at all, with uneven adapter support handled by routing rather than failure. **TS-BREAKING**: `ContentBlock` gains a member, so exhaustive switches need a new case. See [the migration page](./docs/migration/alpha-32-to-alpha-33.md).
+> **Each package now carries its own version number.** They were held in lockstep through the prerelease line, so a breaking change anywhere raised the number everywhere. `@llm-ports/core` will take majors rarely; the newer integrations may take them often. Both keep the same promise, that nothing breaks without a major, which is why "upgrade every `@llm-ports/*` together" is no longer the advice. Take the range and they stay compatible.
 >
-> **Coming next**: `1.0.0-rc.36`, a candidate for `1.0.0` carrying every remaining breaking change at once. `0.1.0-alpha.35.1` shipped on 2026-09-25 and repaid alpha.35's one defect: `onComplete` now fires for every operation the port routes, so it is safe to use as your single per-call spend event. Take `core@0.1.0-alpha.35.1` if you rely on that hook. The next release is a candidate for `1.0.0` carrying every remaining breaking change at once, so it can be baked once rather than trickled out: a total spend ceiling per budget scope with shared storage behind it, login state that works across processes, one model record covering what a model can do and what it costs, and tool schemas converted per attempt. The sequence is set out on [the status page](https://baabakk.github.io/llm-ports/v0-1-status).
+> **Coming from a prerelease?** `1.0.0` is identical to `1.0.0-rc.36`, which carried the last of the breaking changes. Read [`rc.36` to `1.0.0`](./docs/migration/rc-36-to-1-0-0.md) for the two things that can reach you, then [`alpha.35` to `rc.36`](./docs/migration/alpha-35-to-rc-36.md) for the compile-time break before it. Coming from further back, [MIGRATION.md](./MIGRATION.md) indexes every step.
+>
+> **What is next** is the additive line, `1.1.0`, which opens with one model record covering what a model can do and what it costs. The sequence is on [the status page](https://baabakk.github.io/llm-ports/v0-1-status).
 
 ---
 
@@ -313,52 +315,55 @@ If you hit something not listed here, please [open an issue](https://github.com/
 
 ## Installation
 
-`llm-ports` is in alpha. All 7 packages plus the new `@llm-ports/migrate` codemod ship at `v0.1.0-alpha.20.1`. Stable v0.1 lands after a short alpha bake — see the [v0.1 status page](https://baabakk.github.io/llm-ports/v0-1-status) for what's stable today vs still being hardened.
+Fourteen packages, all at `1.0.0`. Install the core and whichever adapters you need.
 
 ```bash
-npm install @llm-ports/core@0.1.0-alpha.20.1
+npm install @llm-ports/core
 ```
-
-Install adapters as needed:
 
 ```bash
-npm install @llm-ports/adapter-anthropic@0.1.0-alpha.20.1
-npm install @llm-ports/adapter-openai@0.1.0-alpha.20.1
-npm install @llm-ports/adapter-google@0.1.0-alpha.20.1
-npm install @llm-ports/adapter-ollama@0.1.0-alpha.20.1
-npm install @llm-ports/adapter-vercel@0.1.0-alpha.20.1
-npm install @llm-ports/capabilities@0.1.0-alpha.20.1
+npm install @llm-ports/adapter-openai      # OpenAI and every OpenAI-compatible provider
+npm install @llm-ports/adapter-anthropic
+npm install @llm-ports/adapter-google
+npm install @llm-ports/adapter-ollama      # local models
+npm install @llm-ports/adapter-vercel      # anything with a Vercel AI SDK provider
+npm install @llm-ports/adapter-codex       # the Codex CLI, as a subprocess
+npm install @llm-ports/adapter-aider       # the aider CLI, as a subprocess
 ```
 
-(Scoped under `@llm-ports`. Versioned together via changesets.)
+And the pieces you may or may not want:
 
-Peer dependency: `zod >=3.24.0 <5`. Bring your own SDKs (`@anthropic-ai/sdk`, `openai`, `ollama`, `ai`).
+```bash
+npm install @llm-ports/capabilities            # the task helpers: classify, extract, draft
+npm install @llm-ports/observability-contract  # the event schema, if you write a sink
+npm install @llm-ports/telemetry-otel          # an OpenTelemetry sink
+npm install @llm-ports/eval                    # offline evaluation
+npm install @llm-ports/integration-livekit     # realtime voice
+```
 
-### Pinning during the alpha series
+Peer dependency: `zod >=3.24.0 <5`. Bring your own provider SDKs (`@anthropic-ai/sdk`, `openai`, `ollama`, `ai`), which is the point: this library does not wrap them, it keeps your code from importing them.
 
-**Recommended: pin to the exact alpha version**, not the `@alpha` dist-tag, while we're still shape-locking. The `@alpha` tag tracks the latest published prerelease; a `pnpm install` or `npm update` can therefore jump you across breaking changes silently. Exact pins lock the version until you deliberately bump it, at which point you read [MIGRATION.md](./MIGRATION.md) and apply the per-release migration.
+### Which version to depend on
+
+**A caret range.** A minor is additive by contract, so a range picks up new capability safely, and a major cannot reach you by accident because the range refuses it. That protection is what version 1 buys.
 
 ```jsonc
-// package.json — recommended during alphas
+// package.json
 {
   "dependencies": {
-    "@llm-ports/core": "0.1.0-alpha.20.1",
-    "@llm-ports/adapter-anthropic": "0.1.0-alpha.20.1"
+    "@llm-ports/core": "^1.0.0",
+    "@llm-ports/adapter-openai": "^1.0.0"
   }
 }
 ```
 
-The `@alpha` tag is fine for experimentation:
+**This reverses the advice that stood through the prerelease line**, which was to pin an exact version. While the version was a prerelease the `@alpha` tag tracked the newest one and a routine install could carry you across a breaking change, so an exact pin stood in for a guarantee the version number could not yet make. It can make it now.
+
+**Upgrading from a prerelease?** `@llm-ports/core` prints a one-line banner on install pointing at the migration page for your step. To move across several releases mechanically, the bundled codemod handles the ones that have one:
 
 ```bash
-npm install @llm-ports/core@alpha
-```
-
-When you bump, the `@llm-ports/core` postinstall emits a one-line banner pointing at the migration page. To upgrade across multiple alphas mechanically, use the bundled codemod:
-
-```bash
-npx @llm-ports/migrate@alpha alpha-19-to-alpha-20 --dry-run    # preview
-npx @llm-ports/migrate@alpha alpha-19-to-alpha-20 --write      # apply
+npx @llm-ports/migrate alpha-19-to-alpha-20 --dry-run    # preview
+npx @llm-ports/migrate alpha-19-to-alpha-20 --write      # apply
 ```
 
 ---

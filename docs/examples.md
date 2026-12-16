@@ -1,6 +1,6 @@
 # Examples
 
-Ten worked examples ship in the repo at [`examples/`](https://github.com/baabakk/llm-ports/tree/main/examples). Each one is a self-contained `pnpm` project that builds cleanly against the published `@llm-ports/*@alpha` packages. Pick the one that matches what you're trying to do.
+Ten worked examples ship in the repo at [`examples/`](https://github.com/baabakk/llm-ports/tree/main/examples). Each one is a self-contained `pnpm` project that builds cleanly against `@llm-ports/*` at `1.0.0`. Pick the one that matches what you're trying to do.
 
 ## Getting started
 
