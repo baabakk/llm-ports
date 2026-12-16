@@ -4,20 +4,28 @@ A single canonical inventory of what is stable in `llm-ports` today, what is sti
 
 This is the page to share when someone asks "what works in alpha?" or "what should I expect to break?"
 
-**Where this is heading, since it changes how to read the rest of the page.** The alpha line was to end at `0.1.0-alpha.35`, published 2026-09-25. **One more alpha followed it and has shipped**: `0.1.0-alpha.35.1`, published 2026-09-25, repaying the sharper of two defects a consumer reported against `alpha.35`. `onComplete` now fires for every operation the port routes rather than two of them, so **take `core@0.1.0-alpha.35.1` if you use that hook**. The next release is a candidate for `1.0.0` carrying every remaining breaking change at once. Everything below described as deferred to "v0.2" belongs to the additive line after that, which is `1.1.0`. The [sequence is set out further down](#what-ships-next).
+**`1.0.0` has shipped, on 2026-12-16, and this page has not fully caught up with it.** Read this paragraph first, and read the rest as the alpha-line inventory it still largely is.
+
+The alpha line ended at `0.1.0-alpha.35.1`. The candidate `1.0.0-rc.36` followed on 2026-11-13 carrying the remaining breaking changes, and `1.0.0` settles it without adding scope. **Take `^1.0.0`.**
+
+Three things change how the rest of this page reads. The advice to pin an exact version is reversed, and the section below now says so. Each package carries its own version number rather than a shared one, so "upgrade every `@llm-ports/*` together" is no longer the advice: take the range and they stay compatible. And everything below described as deferred to "v0.2" belongs to `1.1.0`, the additive line that is open now and opens with the model record. The [sequence is set out further down](#what-ships-next).
 
 ---
 
-## How to install during the alpha line
+## How to install
 
-> **Recommended: exact-version pin** during alphas, not the `@alpha` dist-tag. The `@alpha` tag tracks the latest published prerelease, so a routine `pnpm install` can carry you across a breaking change. Pin the exact version and bump deliberately, reading [MIGRATION.md](https://github.com/baabakk/llm-ports/blob/main/MIGRATION.md) at each step.
+> **Recommended: a caret range.** A minor is additive by contract, so a range picks up new capability safely, and a major cannot reach you by accident because the range refuses it. That protection is what version 1 buys.
 >
 > ```jsonc
-> // package.json, recommended while the version is a prerelease
-> { "dependencies": { "@llm-ports/core": "0.1.0-alpha.35" } }
+> // package.json
+> { "dependencies": { "@llm-ports/core": "^1.0.0" } }
 > ```
 >
-> **Once `1.0.0` ships this advice reverses.** A caret range is then the right thing, because a breaking change has to announce itself as a new major version and the range refuses it for you. That is the protection an exact pin is standing in for today.
+> **This reverses the alpha-line advice, as that advice said it would.** While the version was a prerelease the guidance here was to pin exactly, because the `@alpha` tag tracked the newest prerelease and a routine install could carry you across a breaking change. An exact pin was standing in for a guarantee the version number could not yet make. It can now.
+>
+> **Each package has its own number from `1.0.0`.** They were held in lockstep through the prerelease line, so a breaking change anywhere raised the number everywhere. Expect `core` to take majors rarely and the newer integrations to take them more often, with the same promise behind both: nothing breaks without a major. The [settle migration page](https://baabakk.github.io/llm-ports/migration/rc-36-to-1-0-0) carries the cadence table.
+>
+> If you are still on an alpha, read [MIGRATION.md](https://github.com/baabakk/llm-ports/blob/main/MIGRATION.md) and step through the migration pages rather than jumping straight to `1.0.0`.
 >
 > For mechanical migrations across releases:
 >

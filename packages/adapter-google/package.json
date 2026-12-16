@@ -1,6 +1,6 @@
 {
   "name": "@llm-ports/adapter-google",
-  "version": "1.0.0-rc.36",
+  "version": "1.0.0",
   "description": "Google Gemini adapter for llm-ports \u2014 native @google/genai SDK integration with bundled pricing, content-block translation, validation repair, and image-size + URL validation.",
   "license": "MIT",
   "author": "Babak Abbaschian",

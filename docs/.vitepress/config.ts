@@ -149,6 +149,10 @@ export default defineConfig({
               text: "alpha.35 → 1.0.0-rc.36 (the freeze)",
               link: "/migration/alpha-35-to-rc-36",
             },
+            {
+              text: "1.0.0-rc.36 → 1.0.0 (the settle)",
+              link: "/migration/rc-36-to-1-0-0",
+            },
           ],
         },
         {

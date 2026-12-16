@@ -1,6 +1,6 @@
 {
   "name": "@llm-ports/migrate",
-  "version": "1.0.0-rc.36",
+  "version": "1.0.0",
   "description": "Codemods for migrating consumer code across @llm-ports/* alpha releases. Conservative, best-effort, runs offline.",
   "license": "MIT",
   "author": "Babak Abbaschian",

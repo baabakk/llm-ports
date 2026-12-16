@@ -21,7 +21,29 @@
 
 This root file aggregates the **release-level** notes — the user-facing summary of what changed across all packages in a given version, breaking changes, and migration guidance.
 
-## v1.0.0-rc.36 (unreleased)
+## v1.0.0 (2026-12-16)
+
+**The surface is settled.** From here a breaking change takes a major version and your dependency range refuses it automatically, which is the protection version 1 exists to buy.
+
+**No new scope.** This release adds no feature, changes no documented behaviour and exports nothing new relative to `1.0.0-rc.36`. If you are already on the candidate, the only thing that changes for you is the version string and the fixes listed below.
+
+**The advice to pin exact versions now inverts.** During the alpha line a routine install could carry you across a breaking change, so pinning exactly was the safe default. Take a caret range instead: `^1.0.0`. Minors are additive by contract and a major cannot reach you by accident.
+
+**Each package now carries its own version number.** They were kept in lockstep through the prerelease line, which meant a breaking change anywhere raised the number everywhere. That ends here. `@llm-ports/core` will take majors rarely; `@llm-ports/integration-livekit` may take them often. Both keep the same promise, that nothing breaks without a major. The advice "upgrade every `@llm-ports/*` together" becomes "take the range, they stay compatible".
+
+### Fixed
+
+- **`SPEC_VERSION` in `@llm-ports/observability-contract` was seven releases stale.** It read `0.1.0-alpha.28` while the package published at `0.1.0-alpha.35` and then `1.0.0-rc.36`, so every event envelope stamped a `spec_version` that was wrong. That field exists precisely so a sink can refuse or migrate events from an older contract, which means the one field a sink is told to trust was the field that lied. It now reads `1.0.0` and a test compares it against the manifest, so a future bump fails in the package being bumped rather than publishing.
+
+  **If you match on `spec_version`, this is a behaviour change.** A sink pinned to the literal `0.1.0-alpha.28` will stop matching. Compare against the version you depend on instead.
+
+  A test did claim to guard this. It asserted the constant equalled the literal `0.1.0-alpha.28`, under a comment saying the coupling made drift against `package.json` surface immediately. It never read `package.json`, so it could not, and it passed unchanged while the manifest moved away from it.
+
+- **`ADAPTER_VERSION` in the Codex and aider adapters still reported `1.0.0-rc.36`.** Both stamp it into every observability event they emit. Corrected, and both packages already carried the manifest-comparison test that caught it.
+
+---
+
+## v1.0.0-rc.36 (2026-11-13)
 
 **The freeze.** After this release the shapes you build against stop moving, and a breaking change announces itself as a major version your dependency range refuses automatically.
 

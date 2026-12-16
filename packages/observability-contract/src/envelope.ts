@@ -46,7 +46,7 @@ export interface EventSource {
  * @typeParam TData - The payload shape specific to that event type
  */
 export interface ObservabilityEvent<TType extends string, TData> {
-  /** Contract package version this event conforms to, e.g. "0.1.0-alpha.28" */
+  /** Contract package version this event conforms to, e.g. "1.0.0" */
   spec_version: string;
 
   /** nanoid; primary key for dedup at any sink */

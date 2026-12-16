@@ -1,6 +1,6 @@
 {
   "name": "@llm-ports/adapter-aider",
-  "version": "1.0.0-rc.36",
+  "version": "1.0.0",
   "description": "Subprocess-driven Aider CLI adapter for @llm-ports (Shape A passthrough governance).",
   "type": "module",
   "main": "./dist/index.cjs",

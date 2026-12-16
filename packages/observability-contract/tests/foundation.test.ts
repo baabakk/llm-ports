@@ -49,11 +49,18 @@ describe("@llm-ports/observability-contract (alpha.28 foundation)", () => {
       expect(SPEC_VERSION).not.toMatch(/\s/);
     });
 
-    it("is currently the alpha.28 prerelease", () => {
-      // Alpha 28 marker: the constant reflects the shipping contract
-      // version. Tests deliberately couple to this so a version drift
-      // between the constant and package.json surfaces immediately.
-      expect(SPEC_VERSION).toBe("0.1.0-alpha.28");
+    it("is a semver string, with the manifest coupling checked in version.test.ts", () => {
+      // This test used to assert the literal "0.1.0-alpha.28" on both sides,
+      // under a comment claiming the coupling made drift against package.json
+      // surface immediately. It never opened package.json, so it could not
+      // have: it passed unchanged for seven releases while the manifest moved
+      // to 1.0.0-rc.36 and every emitted event named a contract version that
+      // was wrong. A check that cannot fail when the thing it guards is broken
+      // is worse than no check, because it ends the question.
+      //
+      // The real guard now lives in version.test.ts, which reads the manifest.
+      // What is left here is the shape, which is this file's business.
+      expect(SPEC_VERSION).toMatch(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
     });
   });
 

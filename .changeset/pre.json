@@ -1,5 +1,5 @@
 {
-  "mode": "pre",
+  "mode": "exit",
   "tag": "rc",
   "initialVersions": {
     "@llm-ports/example-agent-with-approval": "0.1.0-alpha.34",
