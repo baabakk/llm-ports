@@ -2,7 +2,7 @@
 
 `llm-ports` uses [Changesets](https://github.com/changesets/changesets) to manage releases.
 
-**This root file is the maintained record.** Read it for what changed in any release. Each published package also has a per-version changelog beside its source, listed below, but **those stop at `0.1.0-alpha.31`**: the four releases since were versioned by hand and did not regenerate them. They are accurate for what they cover and simply end early. Backfilling them is tracked as `TD-LLMPORTS-PER-PACKAGE-CHANGELOGS-STOPPED-AT-ALPHA-31`.
+**This root file is the maintained record.** Read it for what changed in any release. Each published package also has a per-version changelog beside its source, listed below.
 
 | Package | Per-package changelog |
 |---|---|
@@ -18,6 +18,10 @@
 | `@llm-ports/adapter-codex` | [`packages/adapter-codex/CHANGELOG.md`](packages/adapter-codex/CHANGELOG.md) |
 | `@llm-ports/adapter-aider` | [`packages/adapter-aider/CHANGELOG.md`](packages/adapter-aider/CHANGELOG.md) |
 | `@llm-ports/telemetry-otel` | [`packages/telemetry-otel/CHANGELOG.md`](packages/telemetry-otel/CHANGELOG.md) |
+| `@llm-ports/migrate` | [`packages/migrate/CHANGELOG.md`](packages/migrate/CHANGELOG.md) |
+| `@llm-ports/integration-livekit` | [`packages/integration-livekit/CHANGELOG.md`](packages/integration-livekit/CHANGELOG.md) |
+
+**Those files have a gap, and it is stated in each of them.** They stop at `0.1.0-alpha.30` or `alpha.31` and resume at `1.0.0`, because the releases between were versioned by hand, which is permitted and which stops the generator running. `@llm-ports/integration-livekit` had no changelog of its own at all until `1.0.0`; that was found on 2026-12-16 while writing these entries. Everything in the gap is here. Backfilling the gap is tracked as `TD-LLMPORTS-PER-PACKAGE-CHANGELOGS-STOPPED-AT-ALPHA-31`.
 
 This root file aggregates the **release-level** notes — the user-facing summary of what changed across all packages in a given version, breaking changes, and migration guidance.
 
