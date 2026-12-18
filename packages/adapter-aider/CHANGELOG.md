@@ -1,5 +1,16 @@
 # @llm-ports/adapter-aider
 
+## 1.0.1
+
+### Fixed
+
+- **The `@llm-ports/observability-contract` peer range was an exact pin and is now a caret.** This package declared it as `workspace:*`, which publishes as an exact version, so `1.0.0` shipped requiring exactly `observability-contract@1.0.0`. The first patch of that package would have made the peer unsatisfiable for anyone holding both. It now publishes as `^1.0.0`.
+
+  **Nothing else changed.** No behaviour, no exports, no types. If you already resolve both packages at `1.0.0` you are unaffected today; this removes a break that was waiting for the contract package's next patch.
+
+  Harmless until `1.0.0`, because every package shared one version number and so always satisfied an exact sibling pin. Retiring that shared number is what made the pin dangerous.
+
+
 ## 1.0.0
 
 **The surface is settled.** A breaking change in this package now takes a major version and a caret range refuses it automatically.

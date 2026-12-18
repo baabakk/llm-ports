@@ -25,6 +25,29 @@
 
 This root file aggregates the **release-level** notes — the user-facing summary of what changed across all packages in a given version, breaking changes, and migration guidance.
 
+## v1.0.1 (2026-12-18)
+
+**A five-package patch whose entire content is one widened dependency range.** No behaviour changes, no exports, no types. `@llm-ports/core`, `@llm-ports/adapter-aider`, `@llm-ports/adapter-codex`, `@llm-ports/eval` and `@llm-ports/telemetry-otel` move to `1.0.1`. The other nine packages stay at `1.0.0` and need no action.
+
+**If you take caret ranges, as `1.0.0` advised, this reaches you with no action at all.**
+
+### Fixed
+
+- **Five packages pinned `@llm-ports/observability-contract` to an exact version instead of a range.** They declared the peer as `workspace:*`, which publishes as an exact version where `workspace:^` publishes as a caret, so `core@1.0.0` shipped requiring exactly `observability-contract@1.0.0`. **The first patch of the contract package would have made that peer unsatisfiable for every consumer holding both**, and a schema package is among the likeliest to need an early patch.
+
+  Nobody is broken today, because everything resolves at `1.0.0`. This removes a break that was waiting.
+
+  **Why it was harmless before and is not now.** Through the prerelease line every `@llm-ports/*` package shared one version number, so an exact pin on a sibling was always satisfied and the two forms were genuinely equivalent. `1.0.0` retired the shared number so each package moves on its own changes. That retirement is what armed this, and it was the most consequential change in `1.0.0`.
+
+  The pin was never deliberate: it arrived incidentally in a commit about something else, and no document stated a reason for it. Exact is also wrong on the merits, since the schema-matching concern is served at runtime by the exported `SPEC_VERSION` constant, and a caret range inside one major is non-breaking by definition.
+
+  A test now fails if any publishable package declares a `workspace:*` range on a publishable sibling, so this cannot return quietly.
+
+### Not in this release
+
+No migration page: widening a range breaks nothing, including under TypeScript strict mode. No change to the README or the status page, because their advice is already `^1.0.0` and a caret range picks this up without a reader doing anything.
+
+---
 ## v1.0.0 (2026-12-16)
 
 **The surface is settled.** From here a breaking change takes a major version and your dependency range refuses it automatically, which is the protection version 1 exists to buy.
